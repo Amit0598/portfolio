@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amit Kumar Nahak — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Amit Kumar Nahak — Full Stack Developer (Java & Node.js)."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #061025;
+        --card: #081424;
+        --accent: #06b6d4;
+        --accent-2: #00e5ff;
+        --muted: #94a3b8;
+        --glass: rgba(255, 255, 255, 0.03);
+        --radius: 14px;
+        --max-width: 1100px;
+        --accent-gradient: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent-2)
+        );
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        background: linear-gradient(180deg, #040718 0%, var(--bg) 60%);
+        color: #e6eef6;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .container {
+        max-width: var(--max-width);
+        margin: 36px auto;
+        padding: 22px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 12px;
+        z-index: 30;
+        background: rgba(4, 6, 12, 0.45);
+        border-radius: 12px;
+        padding: 10px 14px;
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .profile-photo {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(125, 211, 252, 0.12);
+        box-shadow: 0 8px 30px rgba(6, 182, 212, 0.06);
+      }
+      .title {
+        line-height: 1;
+      }
+      h1 {
+        font-size: 18px;
+        letter-spacing: 0.4px;
+        margin-bottom: 4px;
+      }
+      h2 {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .tiny {
+        font-size: 12px;
+      }
+
+      /* Nav buttons - made bright & visible */
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 9px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 13px;
+        transition: all 180ms;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(6, 182, 212, 0.18);
+        border-color: rgba(125, 211, 252, 0.85);
+      }
+      .btn-primary {
+        background: var(--accent-gradient);
+        color: #012;
+        border: none;
+        box-shadow: 0 10px 30px rgba(6, 182, 212, 0.12);
+      }
+      .nav-underline {
+        position: relative;
+        overflow: visible;
+      }
+      .nav-underline::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%) scaleX(0);
+        bottom: -4px;
+        height: 3px;
+        width: 70%;
+        border-radius: 3px;
+        background: var(--accent);
+        transition: transform 180ms ease;
+      }
+      .btn:hover.nav-underline::after {
+        transform: translateX(-50%) scaleX(1);
+      }
+
+      /* Layout */
+      main {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+        margin-top: 18px;
+      }
+      @media (max-width: 920px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .brand {
+          width: 100%;
+        }
+        nav {
+          justify-content: flex-start;
+          width: 100%;
+          flex-wrap: wrap;
+        }
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+      }
+
+      /* Left column */
+      .left .section-title {
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .contact {
+        display: grid;
+        gap: 8px;
+      }
+      .chip {
+        background: var(--glass);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .skill {
+        padding: 8px;
+        border-radius: 10px;
+        background: rgba(2, 10, 16, 0.6);
+        color: var(--muted);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      /* Right column */
+      .hero {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .bio {
+        color: #d6e7f3;
+        line-height: 1.6;
+      }
+      .cta {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .timeline-item {
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .project {
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .project img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 12, 0.6);
+        z-index: 50;
+      }
+      .modal.active {
+        display: flex;
+      }
+      .modal .inner {
+        width: min(880px, 94%);
+        background: linear-gradient(180deg, #071028, #081427);
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .float-contact {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        background: var(--accent-gradient);
+        color: #012;
+        padding: 12px 16px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(3, 7, 18, 0.6);
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <!-- Replace 'Amit.jpg' with your photo (square) -->
+          <img
+            src="Amit.jpg"
+            alt="Amit Kumar Nahak"
+            class="profile-photo"
+            id="profileImage"
+          />
+          <div class="title">
+            <h1>AMIT KUMAR NAHAK</h1>
+            <h2>Full Stack Developer — Java & Node.js</h2>
+            <div class="tiny" style="color: var(--muted)">
+              Bhubaneswar, Odisha • Languages: English · Odia · Hindi
+            </div>
+          </div>
+        </div>
+
+        <nav>
+          <button class="btn nav-underline" data-scroll="#projects">
+            Projects
+          </button>
+          <button class="btn nav-underline" data-scroll="#experience">
+            Experience
+          </button>
+          <button class="btn nav-underline" data-scroll="#education">
+            Education
+          </button>
+          <button class="btn nav-underline" data-scroll="#contact">
+            Contact
+          </button>
+          <button class="btn btn-primary" id="downloadResume">
+            Download Resume
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <aside class="left card">
+          <div class="section-title">Contact</div>
+          <div class="contact" style="margin-top: 8px">
+            <div class="chip">📞 8018129931</div>
+            <div class="chip">
+              ✉️
+              <a href="mailto:amit.apiman@gmail.com" style="color: inherit"
+                >amit.apiman@gmail.com</a
+              >
+            </div>
+            <div class="chip">
+              🔗
+              <a
+                href="https://www.linkedin.com/in/amitkumarnahak0505"
+                target="_blank"
+                style="color: inherit"
+                >linkedin.com/in/amitkumarnahak0505</a
+              >
+            </div>
+          </div>
+
+          <div style="margin-top: 14px">
+            <div class="section-title">Skills</div>
+            <div class="skills">
+              <div class="skill">Java</div>
+              <div class="skill">Node.js</div>
+              <div class="skill">Express.js</div>
+              <div class="skill">JavaScript (ES6+)</div>
+              <div class="skill">MySQL</div>
+              <div class="skill">Oracle 10g/11g</div>
+              <div class="skill">HTML5</div>
+              <div class="skill">CSS3</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px">
+            <div class="section-title">Tools & IDEs</div>
+            <div class="tiny" style="color: var(--muted); margin-top: 8px">
+              Eclipse · Spring Tool Suite (STS) · Visual Studio · Notepad++ ·
+              Apache NetBeans · Postman · Git
+            </div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="card hero">
+            <div style="flex: 1">
+              <h3 style="margin: 0 0 8px 0">Hello — I'm Amit</h3>
+              <p class="bio">
+                Enthusiastic and reliable Java Developer with strong core Java
+                knowledge and internship experience. Skilled in full stack
+                development using Java, SQL, Node.js and JavaScript. I build
+                responsive web apps and focus on clean, maintainable code.
+              </p>
+
+              <div class="cta">
+                <button class="btn btn-primary" id="hireBtn">Hire Me</button>
+                <button
+                  class="btn"
+                  id="viewLive"
+                  data-url="https://homso.co.in/"
+                >
+                  View Live Project
+                </button>
+              </div>
+            </div>
+
+            <div style="width: 220px; text-align: right">
+              <div style="color: var(--muted); font-size: 12px">
+                Quick Facts
+              </div>
+              <div style="margin-top: 10px">
+                <div class="chip">🎓 MCA — Raajdhani Engineering College</div>
+                <div class="chip">📍 Bhubaneswar</div>
+              </div>
+            </div>
+          </div>
+
+          <section id="experience">
+            <div class="section-title">Experience</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong
+                      >Full-stack Web Development Intern — BeezInfo</strong
+                    >
+                  </div>
+                  <div>Nov 2024 – Feb 2025</div>
+                </div>
+                <ul style="margin-top: 8px">
+                  <li>
+                    Developed and deployed a responsive website for HOMSO with
+                    Admin Login panel and blogs.
+                  </li>
+                  <li>
+                    Built hero image slider and focused on mobile-first design
+                    and performance.
+                  </li>
+                  <li>
+                    Technologies: HTML, CSS, JavaScript, PHP, MySQL, Bootstrap.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong>Backend Developer (Apprenticeship) — Apiman</strong>
+                  </div>
+                  <div>Aug 2024 – Nov 2024</div>
+                </div>
+                <ul style="margin-top: 8px">
+                  <li>
+                    Worked on server-side programming using Node.js and APIs;
+                    learned SQL/NoSQL concepts and Postman testing.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="projects" style="margin-top: 16px">
+            <div class="section-title">Projects</div>
+            <div class="projects" style="margin-top: 8px">
+              <div class="project">
+                <img
+                  src="https://picsum.photos/seed/homso/800/450"
+                  alt="HOMSO screenshot"
+                />
+                <strong>HOMSO Website</strong>
+                <div style="color: var(--muted); font-size: 12px">
+                  A responsive brand website with admin panel, blogs and hero
+                  slider.
+                </div>
+                <div style="margin-top: 8px; display: flex; gap: 8px">
+                  <button class="btn" data-preview="homso">Preview</button>
+                  <a
+                    class="btn btn-primary"
+                    href="https://homso.co.in/"
+                    target="_blank"
+                    >Open Live</a
+                  >
+                </div>
+              </div>
+
+              <div class="project">
+                <img
+                  src="https://picsum.photos/seed/code/800/450"
+                  alt="Project"
+                />
+                <strong>Other Project</strong>
+                <div style="color: var(--muted); font-size: 12px">
+                  Add GitHub links, short descriptions and tech stack.
+                </div>
+                <div style="margin-top: 8px">
+                  <button class="btn" data-preview="proj2">Preview</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="education" style="margin-top: 18px">
+            <div class="section-title">Education</div>
+            <div class="timeline" style="margin-top: 8px">
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong
+                      >JAVA Full Stack Developer — Jspider, Hyderabad</strong
+                    >
+                  </div>
+                  <div>AUG 2022 – SEP 2023</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong
+                      >MCA — Raajdhani Engineering College, Bhubaneswar</strong
+                    >
+                  </div>
+                  <div>JUL 2019 – AUG 2022 · 8.3 CGPA</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong
+                      >B.Sc (Physics) — Government Science College,
+                      Chatrapur</strong
+                    >
+                  </div>
+                  <div>AUG 2015 – AUG 2018 · 6.4 CGPA</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong
+                      >+2 (Intermediate) — Prativa Residential College,
+                      Chatrapur</strong
+                    >
+                  </div>
+                  <div>JUN 2013 – MAY 2015</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="meta-row">
+                  <div>
+                    <strong>10th — Bamdev High School, Diandein</strong>
+                  </div>
+                  <div>APR 2010 – JUN 2013</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="contact" style="margin-top: 18px">
+            <div class="section-title">Contact</div>
+            <div class="card" style="margin-top: 8px">
+              <form onsubmit="handleSubmit(event)">
+                <input
+                  id="name"
+                  placeholder="Your name"
+                  required
+                  style="
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    background: transparent;
+                    color: inherit;
+                    width: 100%;
+                    margin-bottom: 10px;
+                  "
+                />
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Email"
+                  required
+                  style="
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    background: transparent;
+                    color: inherit;
+                    width: 100%;
+                    margin-bottom: 10px;
+                  "
+                />
+                <textarea
+                  id="message"
+                  placeholder="Message"
+                  rows="5"
+                  style="
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    background: transparent;
+                    color: inherit;
+                    width: 100%;
+                    margin-bottom: 10px;
+                  "
+                ></textarea>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button class="btn btn-primary" type="submit">
+                    Send Message
+                  </button>
+                  <button class="btn" type="button" id="copyEmail">
+                    Copy Email
+                  </button>
+                  <a class="btn" href="mailto:amit.apiman@gmail.com"
+                    >Email Directly</a
+                  >
+                </div>
+              </form>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer>Built with ❤ • Amit Kumar Nahak — Full Stack Developer</footer>
+    </div>
+
+    <!-- Modal (project preview) -->
+    <div class="modal" id="modal">
+      <div class="inner">
+        <div id="modalContent"></div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 12px">
+          <button class="btn" id="closeModal">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="float-contact"
+      onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+    >
+      Contact
+    </div>
+
+    <script>
+            // Smooth scroll for header buttons
+            document.querySelectorAll('button[data-scroll]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const target = document.querySelector(btn.getAttribute('data-scroll'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            });
+
+            // Download resume (tries to open assets/resume_Amit.pdf otherwise opens mailto)
+            document.getElementById('downloadResume').addEventListener('click', async () => {
+              const path = 'assets/resume_Amit.pdf';
+              try {
+                const res = await fetch(path, { method: 'HEAD' });
+                if (res.ok) window.open(path, '_blank');
+                else window.location.href = 'mailto:amit.apiman@gmail.com?subject=Resume%20Request&body=Hi%20Amit,%20please%20send%20your%20resume.';
+              } catch (e) {
+                window.location.href = 'mailto:amit.apiman@gmail.com?subject=Resume%20Request&body=Hi%20Amit,%20please%20send%20your%20resume.';
+              }
+            });
+
+            // View live / open URL buttons
+            const viewLiveBtn = document.getElementById('viewLive');
+            if (viewLiveBtn) {
+              viewLiveBtn.addEventListener('click', (e) => {
+                const url = e.currentTarget.getAttribute('data-url');
+                if (url) window.open(url, '_blank');
+              });
+            }
+
+            // Preview modal buttons
+            document.querySelectorAll('[data-preview]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-preview');
+                const modal = document.getElementById('modal');
+                const content = document.getElementById('modalContent');
+                content.innerHTML = `<h3 style="margin-top:0">Preview — ${id}</h3><p style="color:var(--muted)">This is a quick project preview. Replace with a live iframe or image for a real preview.</p><img src='https://picsum.photos/seed/${id}/1200/600' style='width:100%;height:auto;border-radius:8px;margin-top:10px' alt='preview'/>`;
+                modal.classList.add('active');
+              });
+            });
+            document.getElementById('closeModal').addEventListener('click', ()=> document.getElementById('modal').classList.remove('active'));
+            document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') e.currentTarget.classList.remove('active') });
+
+            // Copy email to clipboard
+            document.getElementById('copyEmail').addEventListener('click', async ()=>{
+              try{ await navigator.clipboard.writeText('amit.apiman@gmail.com'); alert('Email copied to clipboard') }catch(e){ alert('Copy failed — please copy manually') }
+            });
+
+            // Simple mailto contact form submission
+            function handleSubmit(e){
+              e.preventDefault();
+              const name = document.getElementById('name').value.trim();
+              const email = document.getElementById('email').value.trim();
+              const message = document.getElementById('message').value.trim();
+              if(!name || !email) return alert('Please add name and email');
+              const subject = encodeURIComponent('Portfolio contact from ' + name);
+              const body = encodeURIComponent(message + '
+
+      Contact email: ' + email);
+              window.location.href = `mailto:amit.apiman@gmail.com?subject=${subject}&body=${body}`;
+            }
+
+            // Hire me button — opens mail client with prefilled subject
+            document.getElementById('hireBtn').addEventListener('click', ()=>{
+              const subj = encodeURIComponent('Hiring inquiry — Full Stack Role');
+              const body = encodeURIComponent('Hello Amit,
+
+      I am interested in discussing a role/opportunity with you.
+
+      ');
+              window.location.href = `mailto:amit.apiman@gmail.com?subject=${subj}&body=${body}`;
+            });
+
+            // keyboard shortcut 'e' to open contact (demo convenience)
+            window.addEventListener('keydown', (ev)=>{ if(ev.key === 'e') document.getElementById('contact').scrollIntoView({behavior:'smooth'}) });
+    </script>
+  </body>
+</html>
